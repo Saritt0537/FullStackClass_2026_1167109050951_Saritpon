@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ร้านค้า</title>
+  <link rel="stylesheet" href="store.css">
+  <script src="store.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>ร้านค้า</h1>
+    <h2>ยินดีต้อนรับสู่ร้านค้าออนไลน์ของเรา</h2>
+    <nav>
+    </nav>
+  </header>
+
+  <main>
+    <div id="shop-view">
+      <section>
+        <h2>เพิ่มสินค้า</h2>
+        <form id="product-form">
+          <p>
+            <label for="product-name">ชื่อสินค้า:</label><br>
+            <input id="product-name" name="name" type="text" required>
+          </p>
+          <p>
+            <label for="product-category">ประเภทสินค้า:</label><br>
+            <select id="product-category" name="category" required>
+              <option value="เสื้อผ้า">เสื้อผ้า</option>
+              <option value="อาหาร">อาหาร</option>
+              <option value="เครื่องดื่ม">เครื่องดื่ม</option>
+              <option value="อุปกรณ์อิเล็กทรอนิกส์">อุปกรณ์อิเล็กทรอนิกส์</option>
+              <option value="อื่นๆ">อื่นๆ</option>
+            </select>
+          </p>
+          <p>
+            <label for="product-price">ราคา (บาท):</label><br>
+            <input id="product-price" name="price" type="number" min="0" step="0.01" required>
+          </p>
+          <button type="submit">เพิ่มสินค้า</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>สินค้า</h2>
+        <label for="category-filter">กรองตามประเภทสินค้า:</label>
+        <select id="category-filter">
+          <option value="">ทุกประเภท</option>
+          <option value="เสื้อผ้า">เสื้อผ้า</option>
+          <option value="อาหาร">อาหาร</option>
+          <option value="เครื่องดื่ม">เครื่องดื่ม</option>
+          <option value="อุปกรณ์อิเล็กทรอนิกส์">อุปกรณ์อิเล็กทรอนิกส์</option>
+          <option value="อื่นๆ">อื่นๆ</option>
+        </select>
+        <div id="product-list" aria-live="polite"></div>
+      </section>
+
+      <section>
+        <h2>ตะกร้าสินค้า</h2>
+        <ul id="cart-list" aria-live="polite"></ul>
+        <p>ราคารวม: <output id="cart-total">0.00 บาท</output></p>
+        <button id="confirm-purchase" type="button" disabled>ยืนยันการซื้อ</button>
+      </section>
+    </div>
+
+    <section id="purchase-success" hidden aria-live="polite">
+      <h2>ซื้อสำเร็จ</h2>
+      <p>ขอบคุณสำหรับการสั่งซื้อ</p>
+      <p>ยอดชำระทั้งหมด: <output id="purchase-total"></output></p>
+      <button id="back-to-shop" type="button">กลับไปหน้าร้านค้า</button>      
+    </section>
+  </main>
+</body>
+</html>
